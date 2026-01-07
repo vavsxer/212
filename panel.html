@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Panel Obywatela</title> <!-- zmieniona nazwa panelu -->
+
+<!-- Apple Touch Icon (ikona po dodaniu do ekranu głównego) -->
+<link rel="apple-touch-icon" href="https://i.imgur.com/SzHw0uP.png">
+
+<!-- Opcjonalnie dla Androida / PWA -->
+<link rel="icon" href="https://i.imgur.com/SzHw0uP.png" type="image/png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Panel Obywatela"> <!-- nazwa panelu na iOS -->
+
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Arial', sans-serif; }
+html, body { width: 100%; height: 100%; background: #000; overflow: hidden; }
+
+.main-screen {
+    width: 100%; height: 100%;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; 
+    color: white;
+    position: relative;
+    background: #000;
+}
+
+.main-screen img {
+    width: 120px; height: 120px;
+    border-radius: 15px;
+    margin-bottom: 15px;
+}
+
+.main-screen h1 {
+    font-size: 28px;
+    font-weight: bold;
+    text-shadow: 2px 2px 5px rgba(255,255,255,0.2);
+    margin-bottom: 10px;
+}
+
+.install-instruction {
+    font-size: 15px;
+    color: #ccc;
+    text-align: center;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.panel-container {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.panel-btn {
+    padding: 8px 16px;
+    background: #222;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    color: #fff;
+    box-shadow: 1px 1px 5px rgba(0,0,0,0.5);
+    transition: background 0.2s;
+}
+
+.panel-btn:hover {
+    background: #444;
+}
+
+.panel-options {
+    margin-top: 8px;
+    display: none;
+    flex-direction: column;
+    gap: 8px;
+    width: 220px;
+}
+
+.panel-options.active {
+    display: flex;
+}
+
+.panel-options button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 10px;
+    background: #111;
+    color: white;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+    font-size: 14px;
+}
+
+.panel-options button:active {
+    transform: scale(0.95);
+    background: #222;
+}
+
+.panel-options button:hover {
+    background: #222;
+}
+
+.panel-options button .icon {
+    width: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.panel-options button .icon img {
+    width: 20px;
+    height: 20px;
+    border-radius: 5px;
+}
+
+.panel-options button .icon.showcase {
+    font-size: 16px;
+}
+
+.panel-options button span {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+}
+
+.panel-options button .title {
+    font-weight: bold;
+}
+
+.panel-options button .desc {
+    font-size: 10px;
+    color: #aaa;
+}
+</style>
+</head>
+<body>
+
+<div class="main-screen" id="mainScreen">
+    <div class="panel-container">
+        <div class="panel-btn" id="panelBtn">Panel</div>
+        <div class="panel-options" id="panelOptions">
+            <!-- mDowód -->
+            <button onclick="window.location.replace('index.html')">
+                <div class="icon"><img src="https://i.imgur.com/SzHw0uP.png" alt="Obywatel"></div>
+                <span>
+                    <span class="title">Obywatel</span>
+                    <span class="desc">Stwórz swój mDowód</span>
+                </span>
+            </button>
+            <!-- Discord -->
+            <button onclick="window.open('https://discord.gg/wH7yrm9Vu3','_blank')">
+                <div class="icon"><img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/discord.svg" alt="Discord" style="width:20px;height:20px;"></div>
+                <span>
+                    <span class="title">Discord</span>
+                    <span class="desc">Dołącz do społeczności</span>
+                </span>
+            </button>
+            <!-- Showcase -->
+            <button onclick="window.open('https://youtube.com/shorts/XjREWIFjvG0?si=FCy28UcnKmFPVS1o','_blank')">
+                <div class="icon showcase">▶️</div>
+                <span>
+                    <span class="title">Showcase</span>
+                    <span class="desc">Zobacz jak wygląda aplikacja</span>
+                </span>
+            </button>
+        </div>
+    </div>
+
+    <img src="https://i.imgur.com/SzHw0uP.png" alt="Obywatel">
+    <h1>Obywatel</h1>
+
+    <div class="install-instruction">
+        <b>Dodaj nasz panel do swojego ekranu głównego</b><br>
+        1. Stuknij <b>Udostępnij</b><br>
+        2. Stuknij <b>Dodaj do ekranu głównego</b>
+    </div>
+</div>
+
+<script>
+function isMobile() {
+    return /Android|iPhone|iPad|iPod|Opera Mini|IEMobile|WPDesktop/i.test(navigator.userAgent);
+}
+
+if(!isMobile()){
+    document.body.innerHTML = `
+        <div style="display:flex;justify-content:center;align-items:center;height:100vh;text-align:center;font-family:sans-serif;background:#f8f8f8;color:#000;">
+            <div>
+                <h1>Strona dostępna tylko na telefonie</h1>
+                <p>Proszę otworzyć tę stronę na urządzeniu mobilnym.</p>
+            </div>
+        </div>
+    `;
+}
+
+const panelBtn = document.getElementById('panelBtn');
+const panelOptions = document.getElementById('panelOptions');
+
+panelBtn.addEventListener('click', () => {
+    panelOptions.classList.toggle('active');
+});
+</script>
+
+</body>
+</html>

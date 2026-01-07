@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<title>PANEL ADMINA LOGOWANIE</title>
+<link rel="icon" type="image/png" href="https://i.imgur.com/SzHw0uP.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>
+body{background:#000;color:#fff;font-family:Arial;display:flex;justify-content:center;align-items:center;height:100vh;}
+.box{text-align:center;}
+input{padding:12px;border-radius:10px;border:none;font-size:16px;margin-bottom:10px;width:200px;}
+button{padding:10px 20px;border:none;border-radius:10px;background:#222;color:white;font-weight:bold;cursor:pointer;}
+button:hover{background:#444;}
+.box img{display:block;margin:0 auto 15px auto;max-width:150px;}
+</style>
+</head>
+<body>
+
+<div class="box">
+    <img src="https://i.imgur.com/SzHw0uP.png" alt="Logo">
+    <h2>Panel Admina</h2>
+    <input type="password" id="pass" placeholder="Hasło admina"><br>
+    <button onclick="login()">Zaloguj</button>
+</div>
+
+<script>
+function login(){
+    const password=document.getElementById("pass").value.trim();
+    if(!password){ alert("Wpisz hasło"); return; }
+
+    fetch("admin.php", {
+        method:"POST",
+        headers:{"Content-Type":"application/x-www-form-urlencoded"},
+        body:"pass="+encodeURIComponent(password)
+    })
+    .then(r=>r.text())
+    .then(r=>{
+        if(r==="OK") window.location.href="panel_admina.php";
+        else alert("Złe hasło");
+    })
+    .catch(()=>{alert("Błąd połączenia");});
+}
+</script>
+
+</body>
+</html>
